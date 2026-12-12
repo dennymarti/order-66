@@ -1,73 +1,66 @@
-# Bbc MVC
+# Order 66
 
-Willkommen beim MVC des Bbc. In diesem Repository findest du den Code sowie eine Anleitung dazu.
+claude --resume 3eee3c07-c089-4b3f-8697-cc01a3be4018
 
-## Aufbau
+Order customized, Star Wars themed sandwiches online. This is a port of the original
+`order-66` plain-PHP MVC project to Leaf MVC 5 (Blade views, Eloquent models, schema files, leafs/auth).
 
-Über verschiedene Branches wird das MVC Framework Schritt für Schritt aufgebaut und auf der letzten Branch findest du dann das vollständige Framework mit ein Paar Beispielseiten. Hier ein kleiner Überblick.
+## Features
 
-| Reihenfolge | Branch      | Inhalt                                                          |
-|-------------|-------------|-----------------------------------------------------------------|
-|             | master      | Einleitung                                                      |
-| 1           | controller  | Grundsetup. Dispatcher und Controller                           |
-| 2           | view        | Alles zum Thema HTML                                            |
-| 3           | model       | Dann noch die Werkzeuge für den Datenbankzugriff                |
-| 4           | formbuilder | Für alle die noch nicht genug haben, noch ein Formulargenerator |
+- Sign up with first name, name and a strong password. A Star Wars username (e.g. `vader42`) is generated for you.
+- Log in / log out with the generated username (session auth via `leafs/auth`).
+- Build a sandwich: bread, length (20 / 33 / 66 cm) and toppings grouped by category.
+- List, edit and delete your own orders.
+- Delete your account (removes all your orders too).
 
-## Installation unter Windows
+## Setup
 
-### Vorbereitung
+Requires PHP 8.2+ and Composer.
 
-Bevor du mit der Installation beginnen kannst, ist es wichtig, dass du auf deinem PC einen funktionierenden XAMPP Stack am laufen hast. Sollte das nicht der Fall sein, findest du im Internet eine Anleitung dazu.
-
-### Installation
-
-Kopiere zuert alle Dateien aus der Branch, welche du verwenden möchtest, in den Ordner in dem du Dein Projekt entwickeln möchtest. Hier wird das Verzeichnis `C:\dev\my-project` verwendet.
-
-Um später mit einem DNS Namen auf die Seite zugreifen zu können, musst du den gewünschten DNS Namen in der `hosts`-Datei eintagen. Wir verwenden in diesem Beispiel den Namen `my-project.local`.
-
-`C:\Windows\System32\drivers\etc\hosts`
-```
-# [...]
-
-127.0.0.1    my-project.local
-```
-
-Damit der Apache Webserver aus dem XAMPP Stack weiss, welcher DNS Namen zu welchem Ordner auf dem Dateisystem gehört, musst du einen VirtualHost erstellen. Dazu musst du die Datei `C:\xampp\apache\conf\extra\httpd-vhosts.conf` folgendermassen anpassen.
-
-```apache
-# [...]
-
-# Wird benötigt um VirtualHosts für alle Requests auf Port 80 zu aktivieren
-NameVirtualHost *:80
-
-# [...]
-
-# Eigentliche VHost Konfiguration
-<VirtualHost 127.0.0.1>
-    # DNS Name auf den der VHost hören soll
-    ServerName my-project.local
-
-    # Ort an dem Das Projekt zu finden ist
-    DocumentRoot "c:/dev/my-project/public"
-
-    # Nochmals
-    <Directory "c:/dev/my-project/public">
-        Options Indexes FollowSymLinks
-        Options +Includes
-        AllowOverride All
-        Order allow,deny
-        Require all granted
-        Allow from All
-        DirectoryIndex index.php
-    </Directory>
-</VirtualHost>
-```
-
-Nun starte den Apache über das XAMPP Control Panel neu und du solltest mit dem Browser deines Vertrauens auf die Seite `http://my-project.local` zugreifen können.
-
-### Composer Autoload
-
-```
+```bash
 composer install
+cp .env.example .env        # if you don't have one yet
+php leaf key:generate       # only for a fresh .env
+php leaf db:migrate
+php leaf db:seed
+php leaf serve              # http://localhost:5500
 ```
+
+The seed creates breads, lengths, topping categories, toppings and a demo user:
+username `sithlord`, password `password`.
+
+## Database
+
+SQLite is used by default (`storage/app/db/database.sqlite`). To use MySQL like the original project,
+set `DB_CONNECTION=mysql` and the `DB_*` keys in `.env`, then run `php leaf db:migrate` and `php leaf db:seed`.
+
+Tables are defined as YAML files in `app/database/`:
+
+| Table           | Purpose                                     |
+|-----------------|---------------------------------------------|
+| `users`         | Customers (firstname, name, username)       |
+| `breads`        | Bread types                                 |
+| `lengths`       | Sandwich lengths in cm                      |
+| `categories`    | Topping categories                          |
+| `toppings`      | Toppings, each belongs to a category        |
+| `orders`        | A sandwich order (user, bread, length)      |
+| `order_topping` | Pivot between orders and toppings           |
+
+## Routes
+
+| Method | URI                   | Action                              |
+|--------|-----------------------|-------------------------------------|
+| GET    | `/`                   | Start page                          |
+| GET    | `/auth/login`         | Login form                          |
+| POST   | `/auth/login`         | Log in                              |
+| GET    | `/auth/logout`        | Log out                             |
+| GET    | `/user/signup`        | Signup form                         |
+| POST   | `/user/create`        | Create account                      |
+| GET    | `/user`               | Account page                        |
+| POST   | `/user/delete`        | Delete own account and orders       |
+| GET    | `/order`              | Order form                          |
+| POST   | `/order/create`       | Place order                         |
+| GET    | `/order/show`         | List own orders                     |
+| GET    | `/order/{id}/edit`    | Edit form                           |
+| POST   | `/order/{id}/update`  | Save changes                        |
+| POST   | `/order/{id}/delete`  | Delete order                        |

@@ -1,0 +1,12 @@
+columns:
+  cm: integer
+  price:
+    type: float
+    default: 0
+
+seeds:
+  truncate: true
+  data:
+    - cm: 20
+    - cm: 33
+    - cm: 66

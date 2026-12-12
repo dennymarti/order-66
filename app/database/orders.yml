@@ -1,0 +1,5 @@
+# created_at doubles as the order date (the old `date` column).
+relationships:
+  - User
+  - Bread
+  - Length

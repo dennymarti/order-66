@@ -1,0 +1,21 @@
+# Customers of Order 66. Usernames are generated on signup (see UsernameGenerator).
+columns:
+  firstname:
+    type: string
+    length: 64
+  name:
+    type: string
+    length: 64
+  username:
+    type: string
+    length: 64
+    unique: true
+  password: string
+
+seeds:
+  truncate: true
+  data:
+    - firstname: Max
+      name: Mustermann
+      username: sithlord
+      password: '@hash:password'

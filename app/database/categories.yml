@@ -1,0 +1,12 @@
+columns:
+  name:
+    type: string
+    length: 64
+
+seeds:
+  truncate: true
+  data:
+    - name: Gemüse
+    - name: Käse
+    - name: Fleisch
+    - name: Sauce

@@ -1,0 +1,18 @@
+columns:
+  name:
+    type: string
+    length: 64
+  price:
+    type: float
+    default: 0
+
+seeds:
+  truncate: true
+  data:
+    - name: Weissbrot
+    - name: Vollkornbrot
+    - name: Ruchbrot
+    - name: Nussbrot
+    - name: Maisbrot
+    - name: Fladenbrot
+    - name: Olivenbrot

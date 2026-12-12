@@ -1,0 +1,31 @@
+columns:
+  name:
+    type: string
+    length: 64
+  price:
+    type: float
+    default: 0
+
+relationships:
+  - Category
+
+seeds:
+  truncate: true
+  data:
+    - { name: Tomate, category_id: 1 }
+    - { name: Gurke, category_id: 1 }
+    - { name: Mais, category_id: 1 }
+    - { name: Oliven, category_id: 1 }
+    - { name: Zwiebeln, category_id: 1 }
+    - { name: Salat, category_id: 1 }
+    - { name: Blau Milch Käse, category_id: 2 }
+    - { name: Blauschimmel Käse, category_id: 2 }
+    - { name: Greyerzer, category_id: 2 }
+    - { name: Bacon, category_id: 3 }
+    - { name: Pouletslices, category_id: 3 }
+    - { name: Froschschenkel, category_id: 3 }
+    - { name: Chipotle, category_id: 4 }
+    - { name: Honey-Mustard, category_id: 4 }
+    - { name: BBQ, category_id: 4 }
+    - { name: Teriyaki, category_id: 4 }
+    - { name: Hoisin, category_id: 4 }

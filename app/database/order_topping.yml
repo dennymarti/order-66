@@ -1,0 +1,7 @@
+# Pivot table between orders and toppings (Order::toppings()).
+increments: false
+timestamps: false
+
+relationships:
+  - Order
+  - Topping
